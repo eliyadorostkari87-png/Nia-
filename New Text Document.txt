@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>سوال خیلی مهم ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        position: relative;
+        width: 500px;
+        height: 400px;
+        background: #ffd6e8;
+        border-radius: 20px;
+        text-align: center;
+        padding-top: 40px;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: red;
+        font-size: 32px;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        position: absolute;
+    }
+
+    #yes {
+        background: lightgreen;
+        color: darkgreen;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 200px;
+    }
+
+    #no {
+        background: lightcoral;
+        color: darkred;
+        left: 200px;
+        top: 260px;
+    }
+
+    .hint {
+        position: absolute;
+        bottom: 15px;
+        width: 100%;
+        color: blue;
+        font-size: 14px;
+    }
+
+    .heart {
+        position: absolute;
+        top: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 50px;
+        color: red;
+        display: none;
+        animation: heartAnim 1s infinite;
+    }
+
+    @keyframes heartAnim {
+        0% {
+            transform: translateX(-50%) scale(1);
+        }
+        50% {
+            transform: translateX(-50%) scale(1.2);
+        }
+        100% {
+            transform: translateX(-50%) scale(1);
+        }
+    }
+
+    .congratulation {
+        display: none;
+        font-size: 24px;
+        color: green;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>دوسم داری؟ 😊</h1>
+
+    <button id="yes">اره 😍</button>
+    <button id="no">نه 😢</button>
+
+    <div class="hint">راهنما: فقط یکی از دکمه‌ها همکاری می‌کنه 😉</div>
+
+    <div class="heart" id="heart">❤️</div>
+    <div class="congratulation" id="congratulation">آرهه! می‌دونستم! 😍 منم خیلی دوست دارم! ❤️</div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const container = document.querySelector(".container");
+    const heart = document.getElementById("heart");
+    const congratulation = document.getElementById("congratulation");
+
+    // صدای کلیک روی دکمه "اره"
+    const clickSound = new Audio("https://www.soundjay.com/button/beep-07.wav");
+
+    // وقتی موس روی "نه" می‌رود، دکمه فرار می‌کند
+    noBtn.addEventListener("mouseenter", () => {
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // وقتی "اره" کلیک می‌شود
+    yesBtn.addEventListener("click", () => {
+        // پخش صدای کلیک
+        clickSound.play();
+
+        // نمایش قلب
+        heart.style.display = "block";
+
+        // نمایش پیام خوشحالی
+        setTimeout(() => {
+            congratulation.style.display = "block";
+        }, 1000);
+
+        // تغییر رنگ صفحه و سبک متن بعد از 2 ثانیه
+        setTimeout(() => {
+            document.body.style.backgroundColor = "#fffae6";  // تغییر رنگ به زرد ملایم
+            document.querySelector("h1").style.color = "green";  // تغییر رنگ عنوان
+        }, 2000);
+    });
+</script>
+
+</body>
+</html>
