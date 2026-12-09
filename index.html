@@ -1,153 +1,500 @@
+
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>سوال خیلی مهم ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160c20">
+<title>یک سؤال مهم ❤️</title>
+
 <style>
-    body {
-        margin: 0;
-        height: 100vh;
-        background: pink;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: Arial, sans-serif;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
-    .container {
-        position: relative;
-        width: 500px;
-        height: 400px;
-        background: #ffd6e8;
-        border-radius: 20px;
-        text-align: center;
-        padding-top: 40px;
-        overflow: hidden;
-    }
+:root {
+    --pink: #ff6b9d;
+    --purple: #a56bff;
+    --dark: #160c20;
+    --white: #fff7fb;
+}
 
-    h1 {
-        color: red;
-        font-size: 32px;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    button {
-        font-size: 20px;
-        padding: 10px 25px;
-        border: none;
-        border-radius: 12px;
-        cursor: pointer;
-        position: absolute;
-    }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 15% 20%, #713b75 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #652c59 0%, transparent 35%),
+        linear-gradient(135deg, #160c20, #32152f, #180e28);
+    padding: 20px;
+}
 
-    #yes {
-        background: lightgreen;
-        color: darkgreen;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 200px;
-    }
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    pointer-events: none;
+    animation: glow 8s infinite alternate ease-in-out;
+}
 
-    #no {
-        background: lightcoral;
-        color: darkred;
-        left: 200px;
-        top: 260px;
-    }
+.glow-one {
+    background: #ff3985;
+    top: -120px;
+    right: -100px;
+}
 
-    .hint {
-        position: absolute;
-        bottom: 15px;
-        width: 100%;
-        color: blue;
-        font-size: 14px;
-    }
+.glow-two {
+    background: #864bff;
+    bottom: -150px;
+    left: -100px;
+    animation-delay: 2s;
+}
 
-    .heart {
-        position: absolute;
-        top: 100px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 50px;
-        color: red;
-        display: none;
-        animation: heartAnim 1s infinite;
-    }
+@keyframes glow {
+    to { transform: translate(60px, 50px) scale(1.3); }
+}
 
-    @keyframes heartAnim {
-        0% {
-            transform: translateX(-50%) scale(1);
-        }
-        50% {
-            transform: translateX(-50%) scale(1.2);
-        }
-        100% {
-            transform: translateX(-50%) scale(1);
-        }
-    }
+.card {
+    width: min(100%, 480px);
+    padding: 42px 28px 32px;
+    position: relative;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px;
+    background: rgba(255,255,255,.09);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+    animation: appear 1s ease;
+}
 
-    .congratulation {
-        display: none;
-        font-size: 24px;
-        color: green;
-        margin-top: 20px;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px) scale(.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.top-heart {
+    font-size: 58px;
+    display: inline-block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px #ff5b99);
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.13); }
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #fff, #ffb1d0, #fff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #e8cddd;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.divider {
+    width: 65px;
+    height: 3px;
+    margin: 0 auto 25px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff6b9d, #c18aff);
+}
+
+.actions {
+    position: relative;
+    height: 115px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 15px;
+    padding: 13px 28px;
+    transition: transform .2s, box-shadow .2s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#yes {
+    position: absolute;
+    top: 22px;
+    right: 12%;
+    color: #fff;
+    background: linear-gradient(135deg, #ff5792, #e83279);
+    box-shadow: 0 8px 25px rgba(255,55,130,.35);
+}
+
+#yes:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 12px 30px rgba(255,55,130,.5);
+}
+
+#no {
+    position: absolute;
+    top: 22px;
+    left: 12%;
+    color: white;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    white-space: nowrap;
+}
+
+.hint {
+    font-size: 12px;
+    color: #d7b6d2;
+    margin-top: 8px;
+}
+
+.footer {
+    font-size: 11px;
+    color: #bda5bd;
+    margin-top: 27px;
+}
+
+.result {
+    display: none;
+    animation: resultIn .8s ease;
+}
+
+@keyframes resultIn {
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.result h2 {
+    color: #ffb0d0;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.result p {
+    color: #f5ddeb;
+    line-height: 2.2;
+    font-size: 15px;
+}
+
+.big-heart {
+    font-size: 85px;
+    display: inline-block;
+    filter: drop-shadow(0 0 25px #ff3c88);
+    animation: heartbeat 1s infinite;
+}
+
+.restart {
+    margin-top: 24px;
+    color: white;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    font-size: 13px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 10;
+    animation: floatUp linear forwards;
+    opacity: .8;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
     }
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 20;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 420px) {
+    .card { padding: 35px 20px 27px; }
+    #yes { right: 5%; }
+    #no { left: 5%; }
+    button { padding: 12px 23px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1>دوسم داری؟ 😊</h1>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
 
-    <button id="yes">اره 😍</button>
-    <button id="no">نه 😢</button>
+<main class="card">
 
-    <div class="hint">راهنما: فقط یکی از دکمه‌ها همکاری می‌کنه 😉</div>
+    <div class="top-heart">💗</div>
 
-    <div class="heart" id="heart">❤️</div>
-    <div class="congratulation" id="congratulation">آرهه! می‌دونستم! 😍 منم خیلی دوست دارم! ❤️</div>
-</div>
+    <h1>یه سؤال مهم دارم...</h1>
+
+    <p class="subtitle">
+        یه سؤال کوچولو که جوابش می‌تونه<br>
+        روز منو قشنگ‌تر کنه! 🥺
+    </p>
+
+    <div class="divider"></div>
+
+    <section id="question">
+
+        <h2 style="font-size:21px; margin-bottom:12px;">
+            دوسم داری؟ 😍
+        </h2>
+
+        <div class="actions" id="actions">
+            <button id="yes">آره 😍</button>
+            <button id="no">نه 😢</button>
+        </div>
+
+        <p class="hint" id="hint">
+            یه بار دیگه فکر کن... 😉
+        </p>
+
+    </section>
+
+    <section class="result" id="result">
+
+        <div class="big-heart">❤️</div>
+
+        <h2>آرههههه! 😍</h2>
+
+        <p>
+            می‌دونستم! ❤️<br>
+            تو همین الان روزمو ساختی!<br>
+            امیدوارم همیشه لبخند روی لبت باشه.
+            <br>
+            دوستت دارم! 💕
+        </p>
+
+        <button class="restart" id="restart">
+            دوباره از اول 🔄
+        </button>
+
+    </section>
+
+    <div class="footer">
+        ساخته شده با کلی عشق ❤️
+    </div>
+
+</main>
 
 <script>
-    const noBtn = document.getElementById("no");
-    const yesBtn = document.getElementById("yes");
-    const container = document.querySelector(".container");
-    const heart = document.getElementById("heart");
-    const congratulation = document.getElementById("congratulation");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const actions = document.getElementById("actions");
+const question = document.getElementById("question");
+const result = document.getElementById("result");
+const hint = document.getElementById("hint");
+const restart = document.getElementById("restart");
 
-    // صدای کلیک روی دکمه "اره"
-    const clickSound = new Audio("https://www.soundjay.com/button/beep-07.wav");
+let finished = false;
+let noCount = 0;
 
-    // وقتی موس روی "نه" می‌رود، دکمه فرار می‌کند
-    noBtn.addEventListener("mouseenter", () => {
-        const maxX = container.clientWidth - noBtn.offsetWidth;
-        const maxY = container.clientHeight - noBtn.offsetHeight;
+// فرار کردن دکمه نه
+function moveNoButton() {
+    if (finished) return;
 
-        const x = Math.random() * maxX;
-        const y = Math.random() * maxY;
+    const area = actions.getBoundingClientRect();
+    const button = noBtn.getBoundingClientRect();
 
-        noBtn.style.left = x + "px";
-        noBtn.style.top = y + "px";
-    });
+    const maxX = Math.max(0, area.width - button.width);
+    const maxY = Math.max(0, area.height - button.height);
 
-    // وقتی "اره" کلیک می‌شود
-    yesBtn.addEventListener("click", () => {
-        // پخش صدای کلیک
-        clickSound.play();
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
 
-        // نمایش قلب
-        heart.style.display = "block";
+    noBtn.style.right = "auto";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
 
-        // نمایش پیام خوشحالی
-        setTimeout(() => {
-            congratulation.style.display = "block";
-        }, 1000);
+    noCount++;
 
-        // تغییر رنگ صفحه و سبک متن بعد از 2 ثانیه
-        setTimeout(() => {
-            document.body.style.backgroundColor = "#fffae6";  // تغییر رنگ به زرد ملایم
-            document.querySelector("h1").style.color = "green";  // تغییر رنگ عنوان
-        }, 2000);
-    });
+    const messages = [
+        "عه! چرا می‌خوای نه بگی؟ 🥺",
+        "نه؟ مطمئنی؟ 😭",
+        "این دکمه انگار همکاری نمی‌کنه 😂",
+        "فقط آره رو امتحان کن! ❤️",
+        "بالاخره باید آره رو بزنی! 😍"
+    ];
+
+    hint.textContent = messages[
+        Math.min(noCount - 1, messages.length - 1)
+    ];
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+}, {passive:false});
+
+noBtn.addEventListener("click", moveNoButton);
+
+// صدای موفقیت با Web Audio
+function playSound() {
+    try {
+        const AudioContext = window.AudioContext ||
+                             window.webkitAudioContext;
+
+        const ctx = new AudioContext();
+
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const oscillator = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = freq;
+
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + i * .13);
+            gain.gain.exponentialRampToValueAtTime(
+                .15, ctx.currentTime + i * .13 + .03
+            );
+            gain.gain.exponentialRampToValueAtTime(
+                .001, ctx.currentTime + i * .13 + .3
+            );
+
+            oscillator.connect(gain);
+            gain.connect(ctx.destination);
+
+            oscillator.start(ctx.currentTime + i * .13);
+            oscillator.stop(ctx.currentTime + i * .13 + .32);
+        });
+
+        setTimeout(() => ctx.close(), 1800);
+    } catch (error) {
+        console.log("Audio unavailable");
+    }
+}
+
+// قلب‌های شناور
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+
+    const hearts = ["❤️", "💗", "💕", "💖", "💘", "💓"];
+
+    heart.textContent = hearts[
+        Math.floor(Math.random() * hearts.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+// کاغذرنگی
+function celebrate() {
+    for (let i = 0; i < 75; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+
+        piece.textContent = ["💗", "✨", "❤️", "💕", "🎉"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.fontSize = (12 + Math.random() * 18) + "px";
+        piece.style.animationDelay = Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5000);
+    }
+}
+
+// کلیک روی آره
+yesBtn.addEventListener("click", () => {
+    if (finished) return;
+
+    finished = true;
+
+    playSound();
+
+    question.style.display = "none";
+    result.style.display = "block";
+
+    document.body.style.background =
+        "radial-gradient(circle at center, #582442, #160c20 75%)";
+
+    celebrate();
+
+    for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 180);
+    }
+});
+
+// شروع مجدد
+restart.addEventListener("click", () => {
+    finished = false;
+    noCount = 0;
+
+    result.style.display = "none";
+    question.style.display = "block";
+
+    hint.textContent = "یه بار دیگه فکر کن... 😉";
+
+    noBtn.style.left = "12%";
+    noBtn.style.right = "auto";
+    noBtn.style.top = "22px";
+
+    document.body.style.background = "";
+});
+
+// قلب‌های پس‌زمینه
+setInterval(createHeart, 1100);
 </script>
 
 </body>
